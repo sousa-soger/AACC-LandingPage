@@ -1,0 +1,524 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+|--------------------------------------------------------------------------
+| Brand design tokens (Tailwind CSS v4)
+|--------------------------------------------------------------------------
+| Tailwind v4 has no tailwind.config.js — custom colors/fonts are defined
+| right here. Every "--color-brand-*" token automatically becomes a full
+| set of utility classes, e.g.:
+|   --color-brand-red  →  bg-brand-red, text-brand-red, border-brand-red …
+|
+| The palette is matched to the logo: deep navy lettering, crimson red,
+| golden-yellow stripe.
+*/
+@theme {
+    /* Body text font (loaded via vite.config.js). */
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Headings font — condensed, automotive feel. Use with class "font-display". */
+    --font-display: 'Barlow Condensed', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Base darks (blue-black, pulled from the logo's navy) */
+    --color-brand-black: #0a0f1a; /* page-dark backgrounds (navbar, hero, footer) */
+    --color-brand-surface: #121a29; /* slightly lighter dark, for cards on black   */
+    --color-brand-navy: #1a2333; /* the logo's letter colour — stripes, borders  */
+
+    /* Primary accent — CTAs, links, highlights */
+    --color-brand-red: #e11d2b;
+    --color-brand-red-dark: #b0141f; /* hover state for red buttons */
+
+    /* Secondary accent — promos, badges, hovers. Use sparingly. */
+    --color-brand-gold: #f2b705;
+    --color-brand-gold-dark: #9a7100; /* gold that's still readable on white */
+    --color-brand-orange: #e8590c; /* deep end of the promo banner gradient */
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Base
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Smooth scrolling for the in-page anchor links (Home, Services, Contact…). */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Brand-coloured text selection. */
+::selection {
+    background-color: var(--color-brand-red);
+    color: #fff;
+}
+
+/* Visible keyboard-focus ring, in brand gold, on interactive elements. */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Motion system
+|--------------------------------------------------------------------------
+| Rules of the game:
+|  • [data-hero] / [data-reveal] elements are animated in by GSAP.
+|    They are pre-hidden ONLY when both are true:
+|      1. JS is running (the <html class="js"> flag set in landing.blade.php)
+|      2. the visitor allows motion (prefers-reduced-motion: no-preference)
+|    So with JS off or reduced motion on, everything is simply visible.
+|  • Every decorative keyframe animation below lives inside the same
+|    reduced-motion media query, so it never plays for those visitors.
+*/
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* anchor jumps instead of long smooth scrolls */
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .js [data-hero],
+    .js [data-reveal] {
+        visibility: hidden; /* GSAP reveals these (autoAlpha) */
+    }
+}
+
+@media print {
+    [data-hero],
+    [data-reveal] {
+        visibility: visible !important;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Navbar
+   ──────────────────────────────────────────────────────────────────────
+   Starts transparent on top of the hero; app.js adds .is-solid after the
+   page is scrolled (or while the mobile menu is open). */
+
+#site-nav {
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+#site-nav.is-solid {
+    background-color: color-mix(in srgb, var(--color-brand-black) 92%, transparent);
+    border-bottom-color: rgb(255 255 255 / 0.08);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(12px);
+}
+
+/* Reading-progress bar along the navbar's bottom edge (scaleX set by JS). */
+#scroll-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--color-brand-red), var(--color-brand-gold));
+}
+
+/* Desktop nav links: sliding underline + active (scrollspy) state. */
+.nav-link {
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-brand-red), var(--color-brand-gold));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+}
+
+.nav-link.is-active {
+    color: #fff;
+}
+
+/* Mobile menu: animates open/closed via the grid-rows trick.
+   app.js only toggles .is-open — CSS does the motion. */
+#mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+}
+
+#mobile-menu > div {
+    overflow: hidden;
+}
+
+#mobile-menu.is-open {
+    grid-template-rows: 1fr;
+}
+
+/* Stagger the menu links in as it opens. */
+#mobile-menu a {
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+        opacity 0.25s ease,
+        translate 0.25s ease;
+}
+
+#mobile-menu.is-open a {
+    opacity: 1;
+    translate: 0 0;
+}
+
+#mobile-menu.is-open a:nth-child(2) {
+    transition-delay: 0.05s;
+}
+
+#mobile-menu.is-open a:nth-child(3) {
+    transition-delay: 0.1s;
+}
+
+#mobile-menu.is-open a:nth-child(4) {
+    transition-delay: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #mobile-menu,
+    #mobile-menu a {
+        transition: none;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Keyframes (referenced only inside the reduced-motion guard below)
+   ────────────────────────────────────────────────────────────────────── */
+
+@keyframes drift {
+    /* slow wandering of the glow orbs in dark sections */
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(4%, 6%) scale(1.12);
+    }
+    100% {
+        transform: translate(-3%, -4%) scale(0.96);
+    }
+}
+
+@keyframes sheen {
+    /* light streak sweeping across the promo banner */
+    0%,
+    72% {
+        transform: translateX(-130%) skewX(-18deg);
+    }
+    100% {
+        transform: translateX(230%) skewX(-18deg);
+    }
+}
+
+@keyframes pulse-ring {
+    /* expanding ring behind the WhatsApp FAB / promo badge dot */
+    0% {
+        transform: scale(1);
+        opacity: 0.55;
+    }
+    80%,
+    100% {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes icon-rev {
+    /* service-card icon "revs" on hover */
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+    25% {
+        transform: rotate(-12deg);
+    }
+    60% {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes phone-ring {
+    /* phone handset wiggle on call buttons */
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+    20%,
+    60% {
+        transform: rotate(-14deg);
+    }
+    40%,
+    80% {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes check-draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes shake-x {
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+    20%,
+    60% {
+        transform: translateX(-7px);
+    }
+    40%,
+    80% {
+        transform: translateX(7px);
+    }
+}
+
+@keyframes cue-bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+@keyframes field-flash {
+    /* brief highlight when a service card pre-fills the dropdown */
+    0% {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand-gold) 70%, transparent);
+    }
+    100% {
+        box-shadow: 0 0 0 14px transparent;
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Decorative animation classes — all disabled under reduced motion
+   ────────────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+    .anim-drift {
+        animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .anim-drift-slow {
+        animation: drift 24s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Light streak that sweeps the promo banner every few seconds. */
+    .promo-shine::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 34%;
+        background: linear-gradient(105deg, transparent 0%, rgb(255 255 255 / 0.5) 50%, transparent 100%);
+        animation: sheen 5.5s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    .fab-pulse::before,
+    .badge-dot::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: inherit;
+        animation: pulse-ring 2.2s ease-out infinite;
+        z-index: -1;
+    }
+
+    .marquee-track {
+        animation: marquee-scroll 36s linear infinite;
+        will-change: transform;
+    }
+
+    .marquee:hover .marquee-track {
+        animation-play-state: paused;
+    }
+
+    .service-card:hover .card-icon svg {
+        animation: icon-rev 0.5s ease-in-out;
+    }
+
+    .ring-on-hover:hover svg {
+        animation: phone-ring 0.7s ease-in-out;
+    }
+
+    .check-draw {
+        stroke-dasharray: 26;
+        stroke-dashoffset: 26;
+        animation: check-draw 0.55s ease-out 0.25s forwards;
+    }
+
+    .shake-once {
+        animation: shake-x 0.45s ease-in-out 0.15s 1;
+    }
+
+    .scroll-cue {
+        animation: cue-bounce 1.6s ease-in-out infinite;
+    }
+
+    .flash-field {
+        animation: field-flash 1s ease-out 1;
+    }
+}
+
+/* Marquee itself (layout part — works with or without the animation). */
+.marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+/* Outlined "ghost" lettering for the marquee words. */
+.marquee-word {
+    color: rgb(255 255 255 / 0.14); /* fallback if text-stroke unsupported */
+}
+
+@supports (-webkit-text-stroke: 1px #fff) {
+    .marquee-word {
+        color: transparent;
+        -webkit-text-stroke: 1px rgb(255 255 255 / 0.3);
+    }
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Cards & buttons
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Active service cards: red glow + lift on hover (transform is done with
+   Tailwind classes in the Blade; this adds the coloured shadow). */
+.service-card-active {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.service-card-active:hover {
+    box-shadow:
+        0 24px 48px -22px color-mix(in srgb, var(--color-brand-red) 45%, transparent),
+        0 6px 16px -8px rgb(0 0 0 / 0.15);
+}
+
+/* Diagonal sheen that crosses a card once on hover. */
+.card-sheen {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-sheen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.35), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+}
+
+.card-sheen:hover::before {
+    left: 130%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-sheen::before {
+        display: none;
+    }
+}
+
+/* Primary buttons get a subtle sheen too, plus a pressed state. */
+.btn-primary {
+    transition:
+        background-color 0.25s ease,
+        transform 0.15s ease,
+        box-shadow 0.25s ease;
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Form micro-interactions
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Label lights up red while its field is focused. */
+.form-field:focus-within > label {
+    color: var(--color-brand-red);
+}
+
+.form-field label {
+    transition: color 0.2s ease;
+}
+
+/* Submit button swaps its label for a spinner while sending (see app.js). */
+.btn-submit .btn-spinner {
+    display: none;
+}
+
+.btn-submit.is-loading .btn-spinner {
+    display: inline-flex;
+}
+
+.btn-submit.is-loading .btn-label {
+    display: none;
+}
+
+/* ──────────────────────────────────────────────────────────────────────
+   Textures
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Very faint film-grain over dark sections — adds depth for ~0 cost. */
+.texture-noise {
+    position: relative;
+}
+
+.texture-noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
