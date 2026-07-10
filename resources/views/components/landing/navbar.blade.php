@@ -28,15 +28,9 @@
 <header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-brand-black">
     <nav class="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
 
-        {{-- Logo on a white "license plate" chip so the navy artwork reads
-             on the dark background --}}
-        <a href="#home" class="shrink-0 rounded-lg bg-white px-2.5 py-1.5 shadow-md transition hover:shadow-lg">
-            <img
-                src="{{ asset(config('site.logo')) }}"
-                alt="{{ config('site.name') }}"
-                class="h-8 w-auto sm:h-9"
-                width="720" height="203"
-            >
+        {{-- Shared supplied SVG wordmark, without the former white logo chip. --}}
+        <a href="#home" class="shrink-0 transition hover:opacity-80">
+            <x-brand.logo class="block h-8 w-auto sm:h-9" />
         </a>
 
         {{-- Desktop links --}}

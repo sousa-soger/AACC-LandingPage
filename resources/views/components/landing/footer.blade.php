@@ -17,13 +17,7 @@
 
             {{-- Logo on its white plate --}}
             <a href="#home" class="rounded-lg bg-white px-3 py-2 shadow-md transition hover:shadow-lg">
-                <img
-                    src="{{ asset(config('site.logo')) }}"
-                    alt="{{ config('site.name') }}"
-                    class="h-10 w-auto"
-                    width="720" height="203"
-                    loading="lazy"
-                >
+                <x-brand.logo class="block h-10 w-auto" />
             </a>
 
             {{-- Short address --}}

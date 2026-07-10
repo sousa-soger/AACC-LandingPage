@@ -30,20 +30,10 @@
             Kota Samarahan · Sarawak
         </p>
 
-        {{-- Headline, echoing the logo: ADVANCE / AUTO CARE CENTRE.
-             Each line sits in an overflow-hidden mask so it can slide up
-             into view. The ::first-letter of line 1 is red, like the logo. --}}
+        {{-- LOGO_TYPE selects the supplied SVG; it stays inline, responsive
+             and accessible inside the page's one h1. --}}
         <h1 class="mx-auto max-w-5xl font-display font-bold uppercase leading-none tracking-wide">
-            <span class="block overflow-hidden">
-                <span data-hero="line" class="block text-7xl first-letter:text-brand-red sm:text-8xl lg:text-9xl">Advance</span>
-            </span>
-            <span class="mt-3 flex items-center justify-center gap-4 sm:mt-4">
-                <span data-hero="dash" class="hidden h-0.5 w-10 shrink-0 bg-brand-red sm:block sm:w-14" aria-hidden="true"></span>
-                <span class="block overflow-hidden">
-                    <span data-hero="line" class="block text-2xl tracking-[0.15em] sm:text-5xl sm:tracking-[0.18em]">Auto Care <span class="text-brand-red">Centre</span></span>
-                </span>
-                <span data-hero="dash" class="hidden h-0.5 w-10 shrink-0 bg-brand-red sm:block sm:w-14" aria-hidden="true"></span>
-            </span>
+            <x-brand.logo data-hero="line" class="mx-auto h-auto w-full max-w-[42rem]" />
         </h1>
 
         <p data-hero="copy" class="mx-auto mt-8 max-w-2xl text-lg text-neutral-700 sm:text-xl">

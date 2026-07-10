@@ -20,6 +20,13 @@ return [
     'name'    => 'Advance Auto Care Centre',
     'tagline' => 'Trusted Car Care, Performance-Driven.',
 
+    // 1 = the first supplied SVG, 2 = the current supplied SVG. Missing,
+    // blank, or unsupported LOGO_TYPE values safely fall back to type 1.
+    'logo_type' => match ((int) env('LOGO_TYPE', 1)) {
+        2 => 2,
+        default => 1,
+    },
+
     // Used for the SEO <meta name="description"> and social share tags.
     'seo_description' => 'Advance Auto Care Centre in Kota Samarahan, Sarawak — general car maintenance, engine overhauls, and parts replacement, with body kits, tuning and performance mods coming soon. Book your service today.',
 
