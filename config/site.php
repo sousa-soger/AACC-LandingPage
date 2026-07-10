@@ -84,7 +84,7 @@ return [
     |
     | 'icon' must match one of the cases in the service-card component
     | (resources/views/components/landing/service-card.blade.php):
-    |   wrench | engine | swap | car | gauge | bolt
+    |   wrench | engine | swap | tyre | alignment | car | gauge | bolt
     |
     | These names also feed the "Service Interested In" dropdown in the
     | contact form AND its server-side validation, so adding/renaming a
@@ -108,6 +108,16 @@ return [
                 'name'        => 'Component Replacement & Parts Swaps',
                 'description' => 'Performance and cosmetic part replacements — from worn components to upgrade swaps, fitted right the first time.',
                 'icon'        => 'swap',
+            ],
+            [
+                'name'        => 'Tyre Changes & Rim Services',
+                'description' => 'Tyre fitting, replacement and rim servicing to keep your wheels safe, smooth and road-ready.',
+                'icon'        => 'tyre',
+            ],
+            [
+                'name'        => 'Wheel Balancing & Alignment',
+                'description' => 'Precision wheel balancing and alignment for steadier handling, even tyre wear and a more comfortable drive.',
+                'icon'        => 'alignment',
             ],
         ],
 

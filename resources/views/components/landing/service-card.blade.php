@@ -20,13 +20,17 @@
 ])
 
 <div {{ $attributes->class([
-    'group relative rounded-2xl border p-6',
+    'group relative flex h-full flex-col overflow-hidden rounded-2xl border p-6',
     'service-card service-card-active card-sheen border-neutral-200 bg-white shadow-sm hover:-translate-y-1.5 hover:border-brand-red/40' => ! $comingSoon,
     'service-card card-sheen border-dashed border-neutral-300 bg-white/60 transition hover:border-brand-gold hover:bg-white' => $comingSoon,
 ]) }}>
     @if ($comingSoon)
         <span class="absolute right-4 top-4 rounded-full bg-brand-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-gold-dark">
             Coming Soon
+        </span>
+    @else
+        <span class="absolute right-4 top-4 rounded-full border border-brand-red/15 bg-brand-red/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-red">
+            Available now
         </span>
     @endif
 
@@ -51,6 +55,18 @@
                     <path d="m7 22-4-4 4-4" />
                     <path d="M21 13v1a4 4 0 0 1-4 4H3" />
                     @break
+                @case('tyre')
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 3v6M21 12h-6M12 21v-6M3 12h6" />
+                    @break
+                @case('alignment')
+                    <path d="M4 6h16" />
+                    <path d="m16 3 3 3-3 3" />
+                    <path d="M20 18H4" />
+                    <path d="m8 15-3 3 3 3" />
+                    <circle cx="12" cy="12" r="3" />
+                    @break
                 @case('car')
                     <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
                     <circle cx="7" cy="17" r="2" />
@@ -71,7 +87,7 @@
     </div>
 
     <h4 @class([
-        'mt-4 font-display text-2xl font-semibold uppercase tracking-wide',
+        'mt-4 pr-24 font-display text-2xl font-semibold uppercase tracking-wide',
         'text-brand-black' => ! $comingSoon,
         'text-neutral-500' => $comingSoon,
     ])>
@@ -89,7 +105,7 @@
     {{-- Call-to-action hint: always visible on touch screens, slides in
          on hover where a pointer exists --}}
     <p @class([
-        'mt-4 flex items-center gap-1.5 text-sm font-semibold transition duration-300 md:-translate-x-1 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100',
+        'mt-auto flex items-center gap-1.5 pt-5 text-sm font-semibold transition duration-300 md:-translate-x-1 md:opacity-0 md:group-hover:translate-x-0 md:group-hover:opacity-100',
         'text-brand-red' => ! $comingSoon,
         'text-brand-gold-dark' => $comingSoon,
     ]) aria-hidden="true">

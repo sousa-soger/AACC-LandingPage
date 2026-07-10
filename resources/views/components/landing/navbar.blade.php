@@ -25,7 +25,7 @@
     ];
 @endphp
 
-<header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-white">
+<header id="site-nav" class="fixed inset-x-0 top-0 z-50 text-brand-black">
     <nav class="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
 
         {{-- Logo on a white "license plate" chip so the navy artwork reads
@@ -42,7 +42,7 @@
         {{-- Desktop links --}}
         <div class="hidden items-center gap-8 md:flex">
             @foreach ($links as $label => $anchor)
-                <a href="{{ $anchor }}" class="nav-link text-sm font-medium text-neutral-300" data-spy-link="{{ ltrim($anchor, '#') }}">
+                <a href="{{ $anchor }}" class="nav-link text-sm font-medium text-neutral-600 hover:text-brand-black" data-spy-link="{{ ltrim($anchor, '#') }}">
                     {{ $label }}
                 </a>
             @endforeach
@@ -74,7 +74,7 @@
             <button
                 type="button"
                 id="mobile-menu-button"
-                class="flex h-10 w-10 items-center justify-center rounded-lg text-neutral-300 hover:text-white"
+                class="flex h-10 w-10 items-center justify-center rounded-lg text-neutral-700 hover:text-brand-black"
                 aria-controls="mobile-menu"
                 aria-expanded="false"
                 aria-label="Toggle menu"
@@ -99,7 +99,7 @@
         <div>
             <div class="space-y-1 px-4 py-3">
                 @foreach ($links as $label => $anchor)
-                    <a href="{{ $anchor }}" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral-300 hover:bg-white/5 hover:text-brand-gold">
+                    <a href="{{ $anchor }}" class="block rounded-lg px-3 py-2 text-base font-medium text-neutral-600 hover:bg-brand-black/5 hover:text-brand-red">
                         {{ $label }}
                     </a>
                 @endforeach

@@ -117,6 +117,27 @@ button:focus-visible {
     backdrop-filter: blur(12px);
 }
 
+/* The white hero needs dark navigation before scrolling; restore the
+   light-on-dark treatment as soon as the nav becomes solid. */
+#site-nav.is-solid .nav-link {
+    color: rgb(212 212 216);
+}
+
+#site-nav.is-solid .nav-link:hover,
+#site-nav.is-solid .nav-link.is-active,
+#site-nav.is-solid #mobile-menu-button {
+    color: #fff;
+}
+
+#site-nav.is-solid #mobile-menu a {
+    color: rgb(212 212 216);
+}
+
+#site-nav.is-solid #mobile-menu a:hover {
+    background-color: rgb(255 255 255 / 0.05);
+    color: var(--color-brand-gold);
+}
+
 /* Reading-progress bar along the navbar's bottom edge (scaleX set by JS). */
 #scroll-progress {
     position: absolute;
@@ -154,7 +175,7 @@ button:focus-visible {
 }
 
 .nav-link.is-active {
-    color: #fff;
+    color: var(--color-brand-black);
 }
 
 /* Mobile menu: animates open/closed via the grid-rows trick.
