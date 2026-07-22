@@ -138,6 +138,29 @@ button:focus-visible {
     color: var(--color-brand-gold);
 }
 
+/* LOGO_TYPE=2 cross-fades to its supplied light wordmark on the dark navbar. */
+.navbar-logo-default,
+.navbar-logo-solid {
+    transition:
+        opacity 0.28s ease,
+        transform 0.28s ease;
+}
+
+.navbar-logo-solid {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+#site-nav.is-solid .navbar-logo-default {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+#site-nav.is-solid .navbar-logo-solid {
+    opacity: 1;
+    transform: scale(1);
+}
+
 /* Reading-progress bar along the navbar's bottom edge (scaleX set by JS). */
 #scroll-progress {
     position: absolute;
@@ -222,7 +245,9 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     #mobile-menu,
-    #mobile-menu a {
+    #mobile-menu a,
+    .navbar-logo-default,
+    .navbar-logo-solid {
         transition: none;
     }
 }

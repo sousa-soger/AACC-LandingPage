@@ -15,9 +15,13 @@
 
         <div class="flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:justify-between md:text-left">
 
-            {{-- Logo on its white plate --}}
-            <a href="#home" class="rounded-lg bg-white px-3 py-2 shadow-md transition hover:shadow-lg">
-                <x-brand.logo class="block h-10 w-auto" />
+            {{-- Each logo type uses its supplied light SVG directly on the dark footer. --}}
+            <a href="#home" class="transition hover:opacity-80">
+                @if (config('site.logo_type') === 2)
+                    <x-brand.logo-type-two-solid class="block h-10 w-auto" />
+                @else
+                    <x-brand.logo-type-one-solid class="block h-10 w-auto" />
+                @endif
             </a>
 
             {{-- Short address --}}
