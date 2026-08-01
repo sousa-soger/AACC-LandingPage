@@ -48,15 +48,15 @@ return [
     'proof_points' => [
         [
             'value' => '20 years',
-            'label' => 'serving drivers around Kota Samarahan',
+            'label' => 'serving Kota Samarahan drivers',
         ],
         [
-            'value' => 'RM50+',
-            'label' => 'minimum spend for the August anniversary offer',
+            'value' => '8 services',
+            'label' => 'from routine care to engine work',
         ],
         [
             'value' => 'Mon-Sat',
-            'label' => 'regular workshop hours for service planning',
+            'label' => 'open 8:00 AM to 5:00 PM',
         ],
     ],
 
@@ -139,24 +139,19 @@ return [
 
     'workshop_showcase' => [
         [
-            'title' => 'Daily Service Bays',
-            'text' => 'Routine maintenance, batteries, brakes and fluids handled for everyday cars.',
-            'image' => 'https://picsum.photos/seed/auto-service-bay/1200/900',
+            'title' => 'Inspect before replacing',
+            'text' => 'The team checks the condition first, explains what needs attention and confirms the next step before deeper work begins.',
+            'number' => '01',
         ],
         [
-            'title' => 'Wheel Confidence',
-            'text' => 'Alignment, balancing, tyre checks and rim services focused on a smoother drive.',
-            'image' => 'https://picsum.photos/seed/wheel-alignment-workshop/1200/900',
+            'title' => 'Price range before arrival',
+            'text' => 'Use the guide on this page to set expectations, then share your model and symptoms for a more accurate quotation.',
+            'number' => '02',
         ],
         [
-            'title' => 'Engine Attention',
-            'text' => 'Diagnostics, overhaul conversations and repair planning before deeper work begins.',
-            'image' => 'https://picsum.photos/seed/engine-diagnostics-garage/1200/900',
-        ],
-        [
-            'title' => 'Upgrade Ready',
-            'text' => 'Parts swaps and upcoming performance services for customers planning the next step.',
-            'image' => 'https://picsum.photos/seed/performance-car-workshop/1200/900',
+            'title' => 'Follow the latest workshop work',
+            'text' => 'Recent jobs, workshop updates and new service announcements are published on AACC\'s Instagram and Facebook.',
+            'number' => '03',
         ],
     ],
 
