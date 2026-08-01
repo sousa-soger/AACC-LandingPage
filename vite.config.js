@@ -12,9 +12,8 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
-                // Condensed display font for headings (class "font-display").
-                bunny('Barlow Condensed', {
-                    weights: [600, 700],
+                bunny('Outfit', {
+                    weights: [500, 600, 700, 800],
                 }),
             ],
         }),
