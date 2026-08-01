@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreInquiryRequest;
+use App\Mail\InquiryReceived;
 use App\Models\Inquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 /**
  * Handles submissions from the landing page contact/booking form.
@@ -31,8 +33,7 @@ class InquiryController extends Controller
         // to spot even before email notifications exist.
         Log::info('New service inquiry received', $inquiry->only(['id', 'name', 'phone', 'service']));
 
-        // TODO: wire up the real notification here later, e.g.:
-        // Mail::to(config('site.email'))->send(new InquiryReceived($inquiry));
+        Mail::to(config('site.inquiry_email'))->send(new InquiryReceived($inquiry));
 
         return $this->backToContactWithThanks();
     }

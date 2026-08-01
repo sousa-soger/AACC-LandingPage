@@ -25,11 +25,11 @@
         </p>
 
         <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-hero="cta" data-magnetic class="btn-primary inline-flex min-h-14 items-center justify-center gap-2 rounded-md bg-brand-red px-8 py-4 text-base font-bold text-white hover:bg-brand-red-dark">
+            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-hero="cta" class="btn-primary inline-flex min-h-14 items-center justify-center gap-2 rounded-md bg-brand-red px-8 py-4 text-base font-bold text-white hover:bg-brand-red-dark">
                 <x-icon.whatsapp class="h-5 w-5" />
                 Ask for a quote
             </a>
-            <a href="#prices" data-hero="cta" data-magnetic class="btn-primary inline-flex min-h-14 items-center justify-center rounded-md bg-white px-8 py-4 text-base font-bold text-brand-black hover:bg-brand-gold">
+            <a href="#prices" data-hero="cta" class="btn-primary inline-flex min-h-14 items-center justify-center rounded-md bg-white px-8 py-4 text-base font-bold text-brand-black hover:bg-brand-gold">
                 Check price ranges
             </a>
         </div>

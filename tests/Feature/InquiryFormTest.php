@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Mail\InquiryReceived;
 use App\Models\Inquiry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 /**
@@ -18,8 +20,8 @@ class InquiryFormTest extends TestCase
     private function validPayload(array $overrides = []): array
     {
         return array_merge([
-            'name'    => 'Ali bin Abu',
-            'phone'   => '+60 10-977 7289',
+            'name' => 'Ali bin Abu',
+            'phone' => '+60 10-977 7289',
             'service' => 'General Car Maintenance',
             'message' => 'Perodua Myvi 2019, needs a routine service this weekend.',
         ], $overrides);
@@ -27,14 +29,21 @@ class InquiryFormTest extends TestCase
 
     public function test_valid_submission_is_stored_and_shows_thanks(): void
     {
+        Mail::fake();
+
         $response = $this->post(route('inquiry.store'), $this->validPayload());
 
         $response->assertRedirect()->assertSessionHas('success');
 
         $this->assertDatabaseHas('inquiries', [
-            'name'    => 'Ali bin Abu',
+            'name' => 'Ali bin Abu',
             'service' => 'General Car Maintenance',
         ]);
+
+        Mail::assertSent(InquiryReceived::class, function (InquiryReceived $mail): bool {
+            return $mail->hasTo('admin@aaccswk.com')
+                && $mail->inquiry->name === 'Ali bin Abu';
+        });
     }
 
     public function test_name_phone_and_service_are_required(): void
@@ -63,6 +72,8 @@ class InquiryFormTest extends TestCase
 
     public function test_honeypot_blocks_bots_without_revealing_it(): void
     {
+        Mail::fake();
+
         // A bot fills in the hidden "website" field; we respond as if it
         // worked (so the bot learns nothing) but store no inquiry.
         $this->post(route('inquiry.store'), $this->validPayload(['website' => 'https://spam.example']))
@@ -70,5 +81,6 @@ class InquiryFormTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertSame(0, Inquiry::count());
+        Mail::assertNothingSent();
     }
 }

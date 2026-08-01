@@ -1,7 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BatteryCharging, createIcons, Wrench } from 'lucide';
 
 gsap.registerPlugin(ScrollTrigger);
+createIcons({ icons: { BatteryCharging, Wrench } });
 
 const nav = document.getElementById('site-nav');
 const progressBar = document.getElementById('scroll-progress');
@@ -92,17 +94,13 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     });
 
     document.querySelectorAll('[data-scale-media]').forEach((el) => {
-        gsap.fromTo(el, { scale: .82, opacity: .25 }, {
+        // Transforming embedded maps can cause black-frame flicker in Chromium.
+        if (el.querySelector('iframe')) return;
+
+        gsap.fromTo(el, { scale: .94 }, {
             scale: 1,
-            opacity: 1,
             ease: 'none',
             scrollTrigger: { trigger: el, start: 'top 94%', end: 'center 48%', scrub: true },
-        });
-        gsap.to(el, {
-            opacity: .28,
-            filter: 'brightness(.62)',
-            ease: 'none',
-            scrollTrigger: { trigger: el, start: 'center 28%', end: 'bottom top', scrub: true },
         });
     });
 
@@ -134,16 +132,6 @@ mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => 
         scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
     });
 
-    document.querySelectorAll('[data-magnetic]').forEach((el) => {
-        const toX = gsap.quickTo(el, 'x', { duration: .3, ease: 'power3.out' });
-        const toY = gsap.quickTo(el, 'y', { duration: .3, ease: 'power3.out' });
-        el.addEventListener('pointermove', (event) => {
-            const rect = el.getBoundingClientRect();
-            toX((event.clientX - (rect.left + rect.width / 2)) * .16);
-            toY((event.clientY - (rect.top + rect.height / 2)) * .22);
-        });
-        el.addEventListener('pointerleave', () => { toX(0); toY(0); });
-    });
 });
 
 const serviceSelect = document.getElementById('service');

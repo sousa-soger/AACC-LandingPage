@@ -28,29 +28,31 @@
             @endforeach
         </div>
 
-        <div class="mt-28 lg:mt-40">
-            <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-                <h3 data-reveal class="max-w-4xl font-display text-4xl font-extrabold leading-[0.94] sm:text-6xl">Services being prepared next.</h3>
-                <p data-reveal class="max-w-md text-sm leading-6 text-white/50">Register interest now and the team can let you know when these services become available.</p>
-            </div>
+        @unless (config('site.hide_future_service'))
+            <div class="mt-28 lg:mt-40">
+                <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                    <h3 data-reveal class="max-w-4xl font-display text-4xl font-extrabold leading-[0.94] sm:text-6xl">Services being prepared next.</h3>
+                    <p data-reveal class="max-w-md text-sm leading-6 text-white/50">Register interest now and the team can let you know when these services become available.</p>
+                </div>
 
-            <div class="horizontal-accordion flex flex-col gap-2 md:h-[31rem] md:flex-row">
-                @foreach ($comingSoon as $service)
-                    <a href="#contact" data-service="{{ $service['name'] }}" data-reveal="card" class="group relative flex min-h-[18rem] flex-1 overflow-hidden border border-brand-border bg-brand-surface transition-[flex,background-color] duration-700 ease-out hover:bg-[#22262d] md:hover:flex-[1.65]">
-                        <div class="absolute inset-0 opacity-20 transition-opacity duration-700 group-hover:opacity-45" aria-hidden="true">
-                            <div class="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[44px] border-brand-red"></div>
-                            <div class="absolute bottom-8 right-8 h-28 w-28 border-[18px] border-brand-gold"></div>
-                        </div>
-                        <div class="relative z-10 mt-auto p-7 sm:p-9">
-                            <p class="font-display text-6xl font-extrabold leading-none text-white/16">0{{ $loop->iteration }}</p>
-                            <h4 class="mt-4 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">{{ $service['name'] }}</h4>
-                            <p class="mt-4 max-w-lg text-sm leading-6 text-white/55">{{ $service['description'] }}</p>
-                            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-gold">Register interest <span aria-hidden="true">&rarr;</span></span>
-                        </div>
-                    </a>
-                @endforeach
+                <div class="horizontal-accordion flex flex-col gap-2 md:h-[31rem] md:flex-row">
+                    @foreach ($comingSoon as $service)
+                        <a href="#contact" data-service="{{ $service['name'] }}" data-reveal="card" class="group relative flex min-h-[18rem] flex-1 overflow-hidden border border-brand-border bg-brand-surface transition-[flex,background-color] duration-700 ease-out hover:bg-[#22262d] md:hover:flex-[1.65]">
+                            <div class="absolute inset-0 opacity-20 transition-opacity duration-700 group-hover:opacity-45" aria-hidden="true">
+                                <div class="absolute -right-20 -top-16 h-64 w-64 rounded-full border-[44px] border-brand-red"></div>
+                                <div class="absolute bottom-8 right-8 h-28 w-28 border-[18px] border-brand-gold"></div>
+                            </div>
+                            <div class="relative z-10 mt-auto p-7 sm:p-9">
+                                <p class="font-display text-6xl font-extrabold leading-none text-white/16">0{{ $loop->iteration }}</p>
+                                <h4 class="mt-4 font-display text-3xl font-extrabold leading-none text-white sm:text-4xl">{{ $service['name'] }}</h4>
+                                <p class="mt-4 max-w-lg text-sm leading-6 text-white/55">{{ $service['description'] }}</p>
+                                <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-gold">Register interest <span aria-hidden="true">&rarr;</span></span>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
             </div>
-        </div>
+        @endunless
     </div>
 </section>
 
