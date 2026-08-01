@@ -16,9 +16,9 @@
     <div data-hero-inner class="relative mx-auto w-full max-w-[90rem] px-4 pb-16 pt-32 text-center sm:px-6 sm:pb-20 lg:px-10 lg:pt-36">
         <x-brand.logo-on-dark data-hero="logo" class="mx-auto block h-auto w-full max-w-5xl drop-shadow-[0_28px_80px_rgba(0,0,0,0.7)]" />
 
-        <h1 data-hero="line" class="mx-auto mt-12 w-full max-w-6xl font-display font-extrabold leading-[0.91] text-white" style="font-size: clamp(3rem, 6.4vw, 6.9rem);">
+        {{-- <h1 data-hero="line" class="mx-auto mt-12 w-full max-w-6xl font-display font-extrabold leading-[0.91] text-white" style="font-size: clamp(3rem, 6.4vw, 6.9rem);">
             Car care made clear before you arrive.
-        </h1>
+        </h1> --}}
 
         <p data-hero="copy" class="mx-auto mt-8 max-w-3xl text-base leading-7 text-white/68 sm:text-xl sm:leading-8">
             Workshop services, realistic price ranges and direct WhatsApp booking for drivers in Kota Samarahan.
