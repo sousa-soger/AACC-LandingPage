@@ -26,7 +26,7 @@
 
         <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="btn-primary hidden items-center gap-2 rounded-md bg-brand-red px-5 py-3 text-sm font-bold text-white hover:bg-brand-red-dark md:inline-flex">
             <x-icon.whatsapp class="h-4 w-4" />
-            Get a quote
+            WhatsApp Us!
         </a>
 
         <div class="flex items-center gap-2 md:hidden">

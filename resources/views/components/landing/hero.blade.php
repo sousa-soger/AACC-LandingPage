@@ -21,21 +21,18 @@
         </h1> --}}
 
         <p data-hero="copy" class="mx-auto mt-8 max-w-3xl text-base leading-7 text-white/68 sm:text-xl sm:leading-8">
-            Workshop services, realistic price ranges and direct WhatsApp booking for drivers in Kota Samarahan.
+            For over 20 years, delivering trusted, reliable, and professional automotive services and maintenance services in Kota Samarahan.
         </p>
 
         <div class="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
             <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" data-hero="cta" class="btn-primary inline-flex min-h-14 items-center justify-center gap-2 rounded-md bg-brand-red px-8 py-4 text-base font-bold text-white hover:bg-brand-red-dark">
                 <x-icon.whatsapp class="h-5 w-5" />
-                Ask for a quote
-            </a>
-            <a href="#prices" data-hero="cta" class="btn-primary inline-flex min-h-14 items-center justify-center rounded-md bg-white px-8 py-4 text-base font-bold text-brand-black hover:bg-brand-gold">
-                Check price ranges
+                WhatsApp Us!
             </a>
         </div>
 
         <p data-hero="trust" class="mx-auto mt-8 max-w-2xl text-sm leading-6 text-white/48">
-            Open Monday to Saturday, 8:00 AM - 5:00 PM at Desa Ilmu Commercial Centre.
+            Open Monday to Saturday, 8:00 AM - 5:00 PM.
         </p>
     </div>
 
